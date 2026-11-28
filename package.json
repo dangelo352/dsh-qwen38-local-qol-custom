@@ -1,0 +1,99 @@
+{
+  "name": "dsh-qwen38-local-qol",
+  "version": "0.3.8",
+  "description": "Qwen3.8 Local settings and backend integration with custom long-session compaction changes.",
+  "type": "module",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "author": "Yunado",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./backend": "./src/backend.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./presets/qwen38.patch.yml": "./presets/qwen38.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "scripts",
+    "assets",
+    "cordis.patch.yml",
+    "presets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.14"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/qwen38.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "build:client": "node scripts/build-client.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "qwen",
+    "qwen3.8",
+    "llama-cpp",
+    "ninfer",
+    "tabbyapi",
+    "omlx",
+    "mlx",
+    "thinking-budget",
+    "compaction",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dangelo352/dsh-qwen38-local-qol-custom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dangelo352/dsh-qwen38-local-qol-custom/issues"
+  },
+  "homepage": "https://github.com/dangelo352/dsh-qwen38-local-qol-custom#readme",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/cosmokit": "^1.8.5",
+    "@deepseek-ai/dsh-compaction-basic": "^0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm": "^0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.18.4",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-compaction-basic": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/cosmokit": "^1.8.5",
+    "@deepseek-ai/dsh-attachment": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-brand": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "file:test/primitives-stub",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-invariants": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-timeout": "0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "3.18.4",
+    "esbuild": "^0.28.2",
+    "react": "^18.2.0"
+  },
+  "private": true
+}

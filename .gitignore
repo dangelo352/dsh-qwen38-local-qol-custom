@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.before-*
+.env
+.env.*
+*.url
+coverage/

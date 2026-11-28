@@ -1,0 +1,176 @@
+/*
+ * Qwen3.8 Local settings tab — the official look.
+ *
+ * Same recipe as the host's own settings sections: the shared
+ * ui-primitives controls (Button/Input/Switch/StateDot, imported in
+ * client.js) plus the --dsw-alias-* design tokens; no literal colors, no
+ * theme branches. Layout mirrors the harness sections: 720px column, 18px
+ * title, 12px uppercase tertiary group heads, 0.5px hairline fields.
+ *
+ * Classes are `qol-` prefixed (not CSS Modules) so the sheet can ship as a
+ * plain text import injected once as a <style> tag — see client.js.
+ */
+
+/* The right inset clears the settings scrollbar: the shell's 24px content
+   padding is mostly consumed by the scrollbar thumb, so the section adds its
+   own clearance instead of ending flush against it. */
+.qol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  padding-right: 12px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.qol-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.qol-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.qol-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qol-groupHead {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.qol-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.qol-fieldLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* The switch label reads as inline text so the toggle sits beside it. */
+.qol-switchLabel {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The shared Input's wrapper is inline-flex (content-sized); force it to the
+   field width so grid tracks size by the track, not the input's intrinsic
+   size (~20ch), which would overflow the settings content column. */
+.qol-input {
+  width: 100%;
+}
+
+.qol-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.qol-radioRow {
+  display: flex;
+  gap: 16px;
+}
+
+.qol-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.qol-radio input {
+  accent-color: var(--dsw-alias-brand-primary);
+}
+
+/* Multi-field rows: fluid 1fr fields with a fixed 24px column gap, so the
+   gaps stay equal across rows at any content width; the fields take the
+   remaining width (≈276px / ≈176px at the current column). */
+.qol-row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.qol-row3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* The inactive line's effort caps stay visible but read as parked. */
+.qol-muted {
+  opacity: 0.45;
+}
+
+.qol-statusRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.qol-statusDot {
+  flex: none;
+  margin-top: 4px;
+}
+
+/* The toggle sits right beside its label, not at the row's far edge. */
+.qol-switchHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qol-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.qol-saved {
+  font-size: 12px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.qol-rev {
+  font-size: 11px;
+  color: var(--dsw-alias-label-dimmed);
+}
+
+/* The trigger slider sits under its label row; native range, themed only by
+   the inherited color (accent-color follows the current label color). */
+.qol-slider {
+  width: 100%;
+  height: 22px;
+  accent-color: currentColor;
+  background: transparent;
+  border: none;
+}
+
+.qol-sliderValue {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+}
